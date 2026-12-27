@@ -1,0 +1,495 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% ============================================================
+%  深圳大学实验报告模板（SZU Experiment Report Template）
+%  Project3 · Django 博客（Blog + Protected Blog）
+%  编译：Overleaf（XeLaTeX）
+% ============================================================
+
+\documentclass[a4paper,12pt]{article}
+
+% ----------------------------
+% 中文与字体支持
+% ----------------------------
+\usepackage{fontspec}
+\usepackage{xeCJK}
+% Overleaf 自带 Noto Serif CJK SC。本机若只有 Fandol，则自动回退，
+% 保证 Overleaf 与本地 XeLaTeX 都能编译。
+\IfFontExistsTF{Noto Serif CJK SC}
+  {\setCJKmainfont[AutoFakeBold=2]{Noto Serif CJK SC}}
+  {\setCJKmainfont[AutoFakeBold=2,BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]{FandolSong-Regular.otf}}
+
+% ----------------------------
+% 页面、图表与常用宏包
+% ----------------------------
+\usepackage{geometry}
+\geometry{left=1in, right=1in, top=1in, bottom=1in}
+
+\usepackage{longtable}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{verbatim}
+\usepackage{float}
+\usepackage{amsmath,amssymb}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{array,booktabs,tabularx}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{indentfirst}
+
+\captionsetup{font=small,labelsep=quad,justification=centering}
+\captionsetup[subfigure]{font=small}
+\graphicspath{{figs/}}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\arraystretch}{1.16}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2.5em}
+
+\definecolor{p3green}{HTML}{1F4D3F}
+\definecolor{p3clay}{HTML}{C15A3A}
+\definecolor{p3ink}{HTML}{1D2420}
+\definecolor{p3muted}{HTML}{6F7167}
+\definecolor{p3paper}{HTML}{F4EFE4}
+\definecolor{p3line}{HTML}{D8D0C1}
+\definecolor{p3code}{HTML}{FAF7EF}
+
+\titleformat{\section}
+  {\normalfont\large\bfseries\color{p3green}}{\thesection}{0.6em}{}
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries\color{p3ink}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.0ex plus .2ex}{0.55ex}
+\titlespacing*{\subsection}{0pt}{0.8ex plus .2ex}{0.35ex}
+
+\lstdefinestyle{p3code}{
+  basicstyle=\ttfamily\footnotesize,
+  numbers=left,
+  numberstyle=\tiny\color{p3muted},
+  numbersep=7pt,
+  xleftmargin=16pt,
+  framexleftmargin=14pt,
+  frame=single,
+  rulecolor=\color{p3line},
+  backgroundcolor=\color{p3code},
+  keywordstyle=\color{p3green}\bfseries,
+  commentstyle=\color{p3clay}\itshape,
+  stringstyle=\color{p3clay},
+  language=Python,
+  columns=fullflexible,
+  keepspaces=true,
+  breaklines=true,
+  showstringspaces=false,
+  aboveskip=5pt,
+  belowskip=4pt,
+  framesep=4pt,
+}
+\lstdefinestyle{p3cmd}{
+  basicstyle=\ttfamily\small,
+  frame=single,
+  rulecolor=\color{p3line},
+  backgroundcolor=\color{p3code},
+  columns=fullflexible,
+  keepspaces=true,
+  breaklines=true,
+  showstringspaces=false,
+  aboveskip=4pt,
+  belowskip=2pt,
+  framesep=5pt,
+}
+
+\newtcolorbox{p3summary}{
+  enhanced,
+  arc=3pt,
+  boxrule=0.5pt,
+  colframe=p3green!50,
+  colback=p3green!5,
+  colbacktitle=p3green!11,
+  coltitle=p3green,
+  fonttitle=\bfseries\small,
+  title={实测摘要},
+  left=7pt, right=7pt, top=5pt, bottom=5pt,
+  before upper={\setlength{\parindent}{0pt}},
+}
+
+% ----------------------------
+% 页眉页脚设置
+% ----------------------------
+\fancyhf{}
+\fancyhead[C]{}
+\fancyhead[R]{}
+
+% ============================================================
+%                      文档开始
+% ============================================================
+
+\begin{document}
+
+% ============================================================
+% 封面页
+% ============================================================
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+    \Huge{\textbf{深 \ 圳 \ 大 \ 学 \ 实 \ 验 \ 报 \ 告}}\\[1.5cm]
+
+    {\Large\textbf{课程名称}\quad\underline{\makebox[8cm][c]{Python程序设计}}}\\[0.5cm]
+    {\Large
+    \noindent\makebox[3.2cm][l]{\textbf{项目名称}}
+    \underline{\makebox[8cm][c]{Project3：Django 博客}}}\\[0.5cm]
+    {\Large
+    \noindent\makebox[3.2cm][l]{\textbf{学 \quad \quad 院}}
+    \underline{\makebox[8cm][c]{人工智能学院}}}\\[0.5cm]
+    {\Large
+    \noindent\makebox[3.2cm][l]{\textbf{专 \quad \quad 业}}
+    \underline{\makebox[8cm][c]{\large 人工智能（IEEE荣誉班）}}}\\[0.5cm]
+    {\Large
+    \noindent\makebox[3.2cm][l]{\textbf{指导教师}}
+    \underline{\makebox[8cm][c]{舒婷}}}\\[0.5cm]
+    {\Large
+    \noindent\makebox[3.2cm][l]{\textbf{报 \quad 告 \quad 人}}
+    \underline{\makebox[3cm][c]{赫致力}}
+    \hspace{0.5cm}
+    \textbf{学号}
+    \underline{\makebox[3cm][c]{2025681124}}}\\[0.5cm]
+    {\Large
+    \noindent\makebox[3.2cm][l]{\textbf{实验时间}}
+    \underline{\makebox[8cm][c]{2026 年 12 月 27 日}}}\\[0.5cm]
+    {\Large
+    \noindent\makebox[3.2cm][l]{\textbf{提交时间}}
+    \underline{\makebox[8cm][c]{2026 年 12 月 27 日}}}\\[1.5cm]
+
+    \vfill
+    \Large{\textbf{教务处制}}
+\end{titlepage}
+
+\newpage
+
+% ============================================================
+% 正文部分
+% ============================================================
+\section{任务与方法}
+
+本项目在同一个 Django 站点中完成 19-1 Blog 与 19-5 Protected Blog：项目名为
+Project3，应用按要求命名为 blogs。19-1 要求建立 \texttt{BlogPost}
+（title、text、date\_added）、后台管理、按时间顺序展示全部帖子的首页，以及新建和
+编辑表单；19-5 进一步要求每篇帖子绑定一个用户，帖子仍然对所有人公开，但只有注册
+用户能新建和编辑，并且编辑前必须确认操作者就是作者本人。
+
+\subsection{数据、输入与输出}
+
+系统的数据由 Django 内置的 \texttt{User} 与 \texttt{blogs.BlogPost} 组成：
+title 是最长 200 字符的标题，text 为正文，date\_added 在首次保存时自动写入，
+owner 是指向 User 的外键（删除用户时级联删除其帖子）。首页按 date\_added 倒序
+排列，并以主键作为同一时间戳的稳定次序。输入是浏览器请求：读取使用 GET；写入使用
+带 CSRF token 的 POST；登录身份由 Django 会话 cookie 提供。输出是 HTML 页面；
+创建、编辑成功时返回 302 并附 flash 提示；未登录访问写路径时返回 302 到登录页并
+保留 next 参数；已登录但不是作者时返回 403。默认演示数据包括 3 个用户
+（admin、alice、bob）与 4 篇帖子，可由 \texttt{seed\_demo} 重复生成。
+
+\subsection{实现方案}
+
+实现采用 Django 的 MVT 分层与函数视图：URLconf 将请求分派给公开的
+\texttt{home}/\texttt{post\_detail} 或受保护的
+\texttt{post\_create}/\texttt{post\_edit}；视图用 \texttt{ModelForm} 接收
+title 和 text，再由 ORM 写入模型。读取路径不要求登录；写入路径使用
+\texttt{@login\_required}，编辑视图在绑定表单之前比较
+\texttt{post.owner\_id} 与 \texttt{request.user.id}。新建时 owner 由服务端
+从 \texttt{request.user} 写入，而不是来自表单。登录、登出和自助注册复用 Django
+的认证视图，后台 \texttt{/admin/} 只对 staff 开放。图~\ref{fig:architecture}
+概括了公共读路径、受保护写路径与共享数据模型。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{architecture.png}
+    \caption{Project3 的请求与权限路径。左侧读路径不需要会话；右侧写路径先经过
+    登录检查，编辑再检查作者归属；两条路径共享带 owner 外键的 BlogPost 模型。}
+    \label{fig:architecture}
+\end{figure}
+
+\section{实现与可复现性}
+
+\subsection{模型、迁移与后台管理}
+
+\texttt{blogs.BlogPost} 的字段包括 title（CharField，200）、text（TextField）、
+date\_added（auto\_now\_add）和 owner（ForeignKey，级联删除，反向名为
+\texttt{blog\_posts}）；Meta 的 ordering 为 \texttt{["-date\_added", "-pk"]}，
+并提供 \texttt{\_\_str\_\_} 与 \texttt{get\_absolute\_url}。迁移拆成两步：
+\texttt{0001\_initial} 只创建 19-1 需要的 title、text、date\_added；
+\texttt{0002\_blogpost\_owner} 先加可空外键，再用 RunPython 为旧帖子回填作者，
+最后改为非空。回填优先选择已有 superuser，其次任意已有用户；若库中完全没有用户，
+则创建密码不可用的 \texttt{legacy\_author}。两条迁移测试分别验证“已有用户”和
+“空库”两种升级路径。
+
+后台用 \texttt{BlogPostAdmin} 注册：列表显示 title、owner、date\_added，支持按
+owner 和日期筛选，可按标题、正文或用户名搜索；date\_added 只读，superuser 在
+后台可以管理所有帖子。\texttt{seed\_demo} 幂等地生成演示账号和四篇帖子，日期按
+天回填，方便重现首页顺序；它不会修改已存在账号的密码，也不会在重复运行时重复建帖。
+
+\subsection{视图、表单与对象级权限}
+
+首页与详情页只做公开查询，详情页用 \texttt{get\_object\_or\_404} 返回不存在的
+帖子。\texttt{post\_create} 与 \texttt{post\_edit} 均使用
+\texttt{@login\_required}；创建时在 \texttt{form.save(commit=False)} 后设置
+owner。两个独立的表单类 \texttt{BlogPostCreateForm} 与
+\texttt{BlogPostEditForm} 都只暴露 title、text，所以客户端即使在 POST 里伪造
+owner 也不会生效。编辑视图的核心顺序如下：归属检查发生在任何表单实例化和校验
+之前；不满足时直接抛出 \texttt{PermissionDenied}，由自定义的
+\texttt{403.html} 友好呈现。
+
+\begin{lstlisting}[style=p3code]
+@login_required
+def post_edit(request, pk):
+    post = get_object_or_404(
+        BlogPost.objects.select_related("owner"), pk=pk
+    )
+    if post.owner_id != request.user.id:
+        raise PermissionDenied("You can only edit posts that you wrote.")
+
+    if request.method == "POST":
+        form = BlogPostEditForm(request.POST, instance=post)
+        if form.is_valid():
+            form.save()
+            return redirect(post)
+\end{lstlisting}
+
+模板通过统一的 \texttt{base.html} 继承，\texttt{home}、\texttt{post\_detail}、
+\texttt{post\_form}、登录、注册和 403 页面各自分离；\texttt{post\_form.html}
+用是否存在 \texttt{post} 区分新建与编辑。详情页只对作者显示 “Edit this post”。
+页面 CSS 为手写响应式样式，无外部依赖；其他成员在详情页不会看到编辑链接。
+登出使用 POST 表单，注册使用 \texttt{UserCreationForm}。
+
+\subsection{环境与复现步骤}
+
+复现环境为 Python 3.14.5、Django 5.2.20（\texttt{requirements.txt} 固定版本）
+和 SQLite；无外部数据源、无额外服务依赖。在空数据库上执行以下命令即可重建演示
+环境并运行全部测试（Windows PowerShell）：
+
+\begin{lstlisting}[style=p3cmd]
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python manage.py migrate
+python manage.py seed_demo
+python manage.py runserver
+python manage.py test
+\end{lstlisting}
+
+演示账号为 admin（superuser，\texttt{BlogAdmin!2026}）、alice 与 bob
+（普通用户，\texttt{BlogUser!2026}），口令只用于本地演示。部署时应替换
+\texttt{DJANGO\_SECRET\_KEY}、关闭 \texttt{DEBUG} 并配置允许的主机。数据库不
+提交到 Git；完整测试输出、验证记录和截图见 \texttt{report/} 目录。
+
+% ============================================================
+% 结果与证据
+% ============================================================
+\section{结果与证据}
+
+\begin{p3summary}
+\small
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=0pt]
+    \item \texttt{manage.py check} 报告 0 个问题；\texttt{makemigrations --check} 为
+    \texttt{No changes detected}；两个博客迁移均已应用。
+    \item \texttt{python manage.py test} 共运行 \textbf{43} 项测试，\textbf{全部
+    通过}，用时 0.762 秒。
+    \item 浏览器中实际完成：alice 新建并编辑帖子；bob 访问 alice 的编辑 URL 得到
+    \textbf{403}；admin 在后台新增帖子成功；未登录首页显示全部 \textbf{6} 篇
+    帖子且最新在前。
+\end{itemize}
+\end{p3summary}
+
+\subsection{公共阅读与真实表单提交}
+
+图~\ref{fig:home} 是未登录状态下的首页：导航只有 Log in 与 Create account，
+没有 Write 入口；右侧卡片说明阅读公开、写作与编辑受保护。页面统计显示 6 篇帖子，
+列表标题旁标注 “ALL 6 POSTS · NEWEST FIRST”，首屏第一条为 admin 在后台新增的
+帖子，第二条为 alice 通过成员表单新增的帖子。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.80\linewidth]{home.png}
+    \caption{未登录访客看到的公共首页。所有帖子按时间倒序显示；导航没有写入口，
+    只有登录和创建账号。}
+    \label{fig:home}
+\end{figure}
+
+图~\ref{fig:forms} 是 alice 填写的新建表单和打开已有帖子时的编辑表单。提交新建
+表单后页面跳转到新帖详情并显示 “Your post has been published.”；随后在编辑页
+修改正文并保存，页面提示 “Your changes have been saved.”，详情正文更新而作者
+仍为 alice。自动化测试还在 POST 数据中注入另一个用户作为 owner，确认创建与编辑
+都不会改变真实作者。
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.47\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{create-fig.png}
+        \caption{填写新建表单}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.47\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{edit-fig.png}
+        \caption{编辑时字段回填}
+    \end{subfigure}
+    \caption{alice 实际使用的两个作者表单。新建和编辑各有独立的 \texttt{ModelForm}
+    与视图，页面只包含标题和正文。}
+    \label{fig:forms}
+\end{figure}
+
+\subsection{越权编辑与后台创建}
+
+图~\ref{fig:permission} 给出权限的两个直接证据。左侧，bob 以合法会员身份登录后
+直接访问 alice 帖子的 \texttt{/post/5/edit/}，服务器返回 HTTP 403，页面说明编辑
+只属于作者，且 “no changes were made”，没有显示编辑字段；对应的 POST 测试同样
+确认该帖标题、正文与作者均未改变。右侧，admin 在 Django admin 的 Blog posts
+中新增 “A short note from the admin desk” 成功，绿色提示位于列表上方；列表的
+Owner 列同时展示了每篇帖子的真实作者，并可按 owner 过滤和搜索。
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.47\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{denied-fig.png}
+        \caption{bob 越权访问得到 403}
+        \label{fig:denied}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.47\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{admin-fig.png}
+        \caption{admin 新增帖子成功后的后台列表}
+        \label{fig:admin}
+    \end{subfigure}
+    \caption{对象级权限与后台的实测截图。非作者在表单处理前被拒绝；superuser
+    通过 admin 管理全部帖子。}
+    \label{fig:permission}
+\end{figure}
+
+\subsection{自动化测试覆盖}
+
+表~\ref{tab:tests} 汇总 43 项测试的分布。测试使用 Django 临时数据库；为了让
+套件快速运行，只在测试环境中把密码哈希器覆盖为 MD5，生产设置仍使用 Django
+默认哈希器。除接口返回值外，权限测试还检查了数据库记录确实未变化，以及 403
+页面未包含任何表单上下文，直接验证“先检查归属、再处理表单”的顺序。
+
+\begin{table}[H]
+\centering
+\small
+\caption{自动化测试的类别与覆盖重点（共 43 项，全部通过）}
+\label{tab:tests}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.0cm} c >{\raggedright\arraybackslash}X@{}}
+\toprule
+\rowcolor{p3green!10}
+类别 & 数量 & 覆盖重点 \\
+\midrule
+模型与迁移 & 7 & 字段、自动日期、默认倒序、级联删除；0001$\to$0002 的两种旧帖回填路径 \\
+表单 & 6 & 字段白名单、owner 不可提交、去空白、必填、长度、草稿对象 \\
+公开页面 & 7 & 公开列表/详情、倒序、404、HTML 转义、仅作者见编辑入口、空列表提示 \\
+身份与作者权限 & 11 & 未登录 302 带回跳、创建绑定作者、非作者 GET/POST 403、先判权后校验、superuser 前台规则 \\
+注册与会话 & 6 & 注册即登录、重复/不一致输入、next 回跳、登出仅 POST \\
+admin & 3 & 非 staff 重定向、帖子与 owner 列表、Add 表单字段 \\
+种子命令 & 3 & 3 用户/4 帖、幂等、已有账号密码不被覆盖 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================
+% 分析与反思
+% ============================================================
+\section{分析与反思}
+
+\subsection{设计取舍}
+
+这个作业的关键并不是“把编辑页面藏起来”，而是在服务端建立对象级权限。实现中
+有三处有意的选择。第一，把归属检查放在表单实例化之前：如果先校验表单再判断作者，
+非作者提交非法数据会收到 200 和字段错误，既浪费工作，也把“该帖子存在”之外的
+处理细节泄露出去；先判权后返回 403 则行为清晰。第二，owner 从不进入表单字段，
+创建视图在服务端写入，编辑视图不允许通过 POST 改作者；只隐藏前端链接或使用隐藏
+input 都不能阻止伪造请求。第三，公开页面、写视图和后台各自明确职责：公开页面
+不需要登录，写路径统一要求会话，superuser 若要通过站点前台改别人的帖子仍会被
+拒绝，需要走功能完整的 admin。
+
+\subsection{失败与修正}
+
+开发过程中有两处值得记录的失误。其一是浏览器验证时，最初使用通用的
+\texttt{button[type=submit]} 选择器提交表单，实际点到了页头的 Log out，页面回到
+首页，数据没有变化；把选择器限定到编辑表单的提交按钮，并对两个成功提示做断言后，
+才真正验证了流程。其二是迁移测试的第一版在回退到 0001 后直接访问 auth 历史模型，
+但 0001 尚不依赖 auth，历史 app 注册表中没有它；后来改为在 0001 的真实表结构上
+用 SQL 插入旧帖子，再执行 0002，分别验证有用户和无用户两种回填路线。两次修正都
+说明：验证操作是否“看起来执行了”不够，必须检查持久化状态和用户可见的结果。
+
+\subsection{局限与改进}
+
+当前实现适合课程演示，但仍有明确边界：首页一次加载全部帖子，没有分页；站点使用
+SQLite 与开发服务器；没有帖子删除、草稿、标签、全文检索或密码重置；自定义 403
+页面明确返回 403，而不是用 404 隐藏帖子存在性——这对本站是合理的，因为帖子本来
+就公开可读。部署到公网前还需关闭 DEBUG、注入真实 SECRET\_KEY、使用 HTTPS 与安全
+Cookie、收集静态文件，并考虑分页、审计日志、登录限流和更细粒度的权限组；还可把
+权限检查抽成可复用的对象级 mixin，并补充性能测试。
+
+总体而言，本项目把 19-1 的公开博客与 19-5 的作者保护合并为一条完整的数据流：
+公开阅读、注册写作、作者编辑和后台管理均已实现并用 43 项测试与真实浏览器操作
+验证。完整代码、验证证据和报告见 \url{https://github.com/ZhiliHe/Project3}。
+
+\newpage
+
+% ============================================================
+% 批阅与成绩评定页
+% ============================================================
+\begin{tikzpicture}[remember picture, overlay]
+  \draw[thick]
+    ($(current page.north west)+(2cm,-3cm)$)
+    rectangle
+    ($(current page.south east)+(-2cm,3.5cm)$);
+\end{tikzpicture}
+
+\vspace{1cm}
+
+\noindent \textbf{指导教师批阅意见：}
+\vspace{6cm}
+\hfill
+
+\vspace{1cm}
+
+\noindent \textbf{成绩评定：}
+\vspace{2cm}
+\hfill
+
+\vspace{1cm}
+
+\noindent
+\hfill
+\textbf{指导教师签字：}\quad\quad\quad\quad\quad\\[0.5cm]
+
+\hfill
+\textbf{年}\quad\quad
+\textbf{月}\quad\quad
+\textbf{日}\quad
+
+\vspace{1cm}
+
+\noindent \textbf{备注：}
+
+\begin{tikzpicture}[remember picture, overlay]
+  \node[
+    anchor=north west,
+    inner sep=0pt,
+    text width=\dimexpr\paperwidth-4cm\relax
+  ] at ($(current page.south west)+(2cm,3.1cm)$) {
+    \begin{minipage}{\dimexpr\paperwidth-4cm\relax}
+      \small
+      \noindent
+      \textbf{注：}\;1、报告内的项目或内容设置，可根据实际情况加以调整和补充。\\[0.2cm]
+      \phantom{\textbf{注：}\;}2、教师批改学生实验报告时间应在学生提交实验报告时间后 10 日内。
+    \end{minipage}
+  };
+\end{tikzpicture}
+
+\end{document}
