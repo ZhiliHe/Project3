@@ -55,30 +55,28 @@
 \setlength{\emergencystretch}{2.5em}
 
 \definecolor{p3green}{HTML}{1F4D3F}
-\definecolor{p3clay}{HTML}{C15A3A}
-\definecolor{p3muted}{HTML}{6F7167}
 \definecolor{p3line}{HTML}{D8D0C1}
 \definecolor{p3code}{HTML}{FAF7EF}
 
 % 报告正文严格采用模板的五个一级章节：
 % Objectives → Overview → Implementations → Results → Discussion
+% 所有正文文字统一使用模板的黑色，不设置彩色标题或彩色代码高亮。
 \titleformat{\section}
-  {\normalfont\large\bfseries\color{p3green}}{\thesection}{0.6em}{}
+  {\normalfont\large\bfseries}{\thesection}{0.6em}{}
 \titlespacing*{\section}{0pt}{1.0ex plus .2ex}{0.55ex}
 
 \lstdefinestyle{p3code}{
   basicstyle=\ttfamily\footnotesize,
   numbers=left,
-  numberstyle=\tiny\color{p3muted},
+  numberstyle=\tiny,
   numbersep=7pt,
   xleftmargin=16pt,
   framexleftmargin=14pt,
   frame=single,
   rulecolor=\color{p3line},
   backgroundcolor=\color{p3code},
-  keywordstyle=\color{p3green}\bfseries,
-  commentstyle=\color{p3clay}\itshape,
-  stringstyle=\color{p3clay},
+  keywordstyle=\bfseries,
+  commentstyle=\itshape,
   language=Python,
   columns=fullflexible,
   keepspaces=true,
@@ -109,7 +107,7 @@
   colframe=p3green!50,
   colback=p3green!5,
   colbacktitle=p3green!11,
-  coltitle=p3green,
+  coltitle=black,
   fonttitle=\bfseries\small,
   title={实测摘要},
   left=7pt, right=7pt, top=5pt, bottom=5pt,
