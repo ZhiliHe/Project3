@@ -1,0 +1,31 @@
+{% extends "blogs/base.html" %}
+
+{% block title %}Author only · Project3{% endblock %}
+
+{% block content %}
+<div class="denied-page">
+    <div class="container denied-shell">
+        <span class="denied-code" aria-hidden="true">403</span>
+        <div class="denied-card">
+            <span class="denied-lock" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="10" width="16" height="11" rx="2"></rect>
+                    <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+                    <circle cx="12" cy="15.5" r="1.2"></circle>
+                </svg>
+            </span>
+            <p class="eyebrow">Author-only edit</p>
+            <h1>This story is yours to read,<br>not to rewrite.</h1>
+            <p class="denied-lede">
+                Project3 keeps editing in the author's hands. You can read every post,
+                but you can only edit a post that you wrote yourself.
+            </p>
+            <div class="denied-actions">
+                <a class="button" href="{% url 'blogs:home' %}">Back to all posts</a>
+                <a class="button button-ghost" href="{% url 'blogs:post_create' %}">Write your own post</a>
+            </div>
+            <p class="denied-note">Signed in as <strong>{{ user.username }}</strong> · no changes were made.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

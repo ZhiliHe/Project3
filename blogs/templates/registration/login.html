@@ -1,0 +1,59 @@
+{% extends "blogs/base.html" %}
+
+{% block title %}Log in · Project3{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+    <div class="container auth-layout">
+        <section class="auth-story">
+            <p class="eyebrow eyebrow-light">Welcome back</p>
+            <h1>Return to the <em>writing desk.</em></h1>
+            <p class="auth-quote">
+                “Read widely, write honestly, and let every post carry your name.”
+            </p>
+            <ul class="auth-points">
+                <li><span aria-hidden="true">01</span>All posts stay public to read.</li>
+                <li><span aria-hidden="true">02</span>Your account unlocks new posts.</li>
+                <li><span aria-hidden="true">03</span>Only you can edit what you wrote.</li>
+            </ul>
+        </section>
+
+        <section class="auth-card">
+            <div class="auth-card-head">
+                <span class="auth-number">Member access / 01</span>
+                <h2>Log in</h2>
+                <p>Use your Project3 writer account to publish or edit a post.</p>
+            </div>
+
+            {% if form.non_field_errors %}
+                <div class="form-alert" role="alert">Please check your username and password, then try again.</div>
+            {% endif %}
+
+            <form class="auth-form" method="post" action="{% url 'login' %}">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ next }}">
+
+                <div class="field{% if form.username.errors %} field-error{% endif %}">
+                    <label for="{{ form.username.id_for_label }}">Username</label>
+                    {{ form.username }}
+                    {% for error in form.username.errors %}
+                        <p class="error-note">{{ error }}</p>
+                    {% endfor %}
+                </div>
+
+                <div class="field{% if form.password.errors %} field-error{% endif %}">
+                    <label for="{{ form.password.id_for_label }}">Password</label>
+                    {{ form.password }}
+                    {% for error in form.password.errors %}
+                        <p class="error-note">{{ error }}</p>
+                    {% endfor %}
+                </div>
+
+                <button class="button button-wide" type="submit">Log in to write</button>
+            </form>
+
+            <p class="auth-switch">New to Project3? <a href="{% url 'signup' %}">Create a writer account</a></p>
+        </section>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "blogs/base.html" %}
+
+{% block title %}{{ post.title }} · Project3{% endblock %}
+
+{% block content %}
+<div class="post-page">
+    <div class="container narrow">
+        <a class="back-link" href="{% url 'blogs:home' %}"><span aria-hidden="true">←</span> Back to all posts</a>
+
+        <article class="post-article">
+            <header class="post-header">
+                <div class="post-meta-row">
+                    <span class="pill">Blog post</span>
+                    <time datetime="{{ post.date_added|date:'c' }}">{{ post.date_added|date:"F j, Y · H:i" }}</time>
+                </div>
+                <h1>{{ post.title }}</h1>
+                <div class="post-byline">
+                    <span class="avatar avatar-large" aria-hidden="true">{{ post.owner.username|slice:":1"|upper }}</span>
+                    <div>
+                        <span class="byline-label">Written by</span>
+                        <strong>{{ post.owner.username }}</strong>
+                    </div>
+                </div>
+            </header>
+
+            <div class="post-body">
+                {{ post.text|linebreaks }}
+            </div>
+
+            <footer class="post-footer">
+                <div>
+                    <span class="footer-kicker">Published on Project3</span>
+                    <p>Public to read. Owned by {{ post.owner.username }}.</p>
+                </div>
+                {% if user.is_authenticated and post.owner_id == user.id %}
+                    <a class="button" href="{% url 'blogs:post_edit' post.pk %}">Edit this post</a>
+                {% elif user.is_authenticated %}
+                    <span class="permission-hint">Only the author can edit this post.</span>
+                {% else %}
+                    <a class="button button-ghost" href="{% url 'login' %}?next={% url 'blogs:post_detail' post.pk %}">Log in to write</a>
+                {% endif %}
+            </footer>
+        </article>
+    </div>
+</div>
+{% endblock %}

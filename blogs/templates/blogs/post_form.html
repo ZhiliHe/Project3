@@ -1,0 +1,95 @@
+{% extends "blogs/base.html" %}
+
+{% block title %}{% if post %}Edit “{{ post.title }}”{% else %}New post{% endif %} · Project3{% endblock %}
+
+{% block content %}
+<div class="editor-page">
+    <div class="container">
+        <header class="editor-head">
+            <p class="eyebrow">{% if post %}Editing an existing story{% else %}The writing desk{% endif %}</p>
+            <h1>{% if post %}Edit your post{% else %}Write something new{% endif %}</h1>
+            <p class="editor-lede">
+                {% if post %}
+                    You are editing <strong>{{ post.title }}</strong>. Changes appear on the public page as soon as you save.
+                {% else %}
+                    Your post will be public immediately. Your account will be shown as the author.
+                {% endif %}
+            </p>
+        </header>
+
+        <div class="editor-layout">
+            <form class="editor-form" method="post" novalidate>
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="form-alert" role="alert">{{ form.non_field_errors }}</div>
+                {% endif %}
+
+                <div class="field{% if form.title.errors %} field-error{% endif %}">
+                    <div class="field-label-row">
+                        <label for="{{ form.title.id_for_label }}">{{ form.title.label }}</label>
+                        <span class="field-hint">Up to 200 characters</span>
+                    </div>
+                    {{ form.title }}
+                    {% for error in form.title.errors %}
+                        <p class="error-note">{{ error }}</p>
+                    {% endfor %}
+                </div>
+
+                <div class="field{% if form.text.errors %} field-error{% endif %}">
+                    <div class="field-label-row">
+                        <label for="{{ form.text.id_for_label }}">{{ form.text.label }}</label>
+                        <span class="field-hint">Plain text · line breaks are preserved</span>
+                    </div>
+                    {{ form.text }}
+                    {% for error in form.text.errors %}
+                        <p class="error-note">{{ error }}</p>
+                    {% endfor %}
+                </div>
+
+                <div class="editor-actions">
+                    <div class="posting-as">
+                        <span class="avatar" aria-hidden="true">{{ user.username|slice:":1"|upper }}</span>
+                        <span>Posting as <strong>{{ user.username }}</strong></span>
+                    </div>
+                    <div class="editor-buttons">
+                        {% if post %}
+                            <a class="button button-ghost" href="{{ post.get_absolute_url }}">Cancel</a>
+                            <button class="button" type="submit">Save changes</button>
+                        {% else %}
+                            <a class="button button-ghost" href="{% url 'blogs:home' %}">Cancel</a>
+                            <button class="button" type="submit">Publish post</button>
+                        {% endif %}
+                    </div>
+                </div>
+            </form>
+
+            <aside class="editor-aside">
+                <div class="aside-card aside-card-dark">
+                    <p class="eyebrow eyebrow-light">Author check</p>
+                    <h2>{% if post %}Your story, your edit.{% else %}Write it as yourself.{% endif %}</h2>
+                    <p>
+                        {% if post %}
+                            This post belongs to {{ post.owner.username }}. The edit view checks ownership before accepting the form.
+                        {% else %}
+                            Project3 signs you in before showing this page and attaches your account when the post is saved.
+                        {% endif %}
+                    </p>
+                    <div class="aside-rule">
+                        <span class="aside-dot"></span>
+                        <span>{% if post %}Owner verified{% else %}Member-only authoring{% endif %}</span>
+                    </div>
+                </div>
+                <div class="aside-card">
+                    <p class="eyebrow">A small checklist</p>
+                    <ul class="check-list">
+                        <li><span aria-hidden="true">01</span>A title that invites a click.</li>
+                        <li><span aria-hidden="true">02</span>A clear first sentence.</li>
+                        <li><span aria-hidden="true">03</span>One idea you would like to keep.</li>
+                    </ul>
+                </div>
+            </aside>
+        </div>
+    </div>
+</div>
+{% endblock %}

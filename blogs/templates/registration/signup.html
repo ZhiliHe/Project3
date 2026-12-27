@@ -1,0 +1,68 @@
+{% extends "blogs/base.html" %}
+
+{% block title %}Create an account · Project3{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+    <div class="container auth-layout">
+        <section class="auth-story auth-story-signup">
+            <p class="eyebrow eyebrow-light">Join the writing desk</p>
+            <h1>A quieter place to <em>publish.</em></h1>
+            <p class="auth-quote">
+                “A blog is a small promise: write something worth reading, and stand behind it.”
+            </p>
+            <ul class="auth-points">
+                <li><span aria-hidden="true">01</span>Create a free member account.</li>
+                <li><span aria-hidden="true">02</span>Publish posts in a few seconds.</li>
+                <li><span aria-hidden="true">03</span>Keep control of your own edits.</li>
+            </ul>
+        </section>
+
+        <section class="auth-card">
+            <div class="auth-card-head">
+                <span class="auth-number">New member / 02</span>
+                <h2>Create an account</h2>
+                <p>Choose a username and password. You will be signed in right away.</p>
+            </div>
+
+            <form class="auth-form" method="post" action="{% url 'signup' %}">
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="form-alert" role="alert">{{ form.non_field_errors }}</div>
+                {% endif %}
+
+                <div class="field{% if form.username.errors %} field-error{% endif %}">
+                    <label for="{{ form.username.id_for_label }}">Username</label>
+                    {{ form.username }}
+                    {% if form.username.help_text %}<div class="help-text">{{ form.username.help_text }}</div>{% endif %}
+                    {% for error in form.username.errors %}
+                        <p class="error-note">{{ error }}</p>
+                    {% endfor %}
+                </div>
+
+                <div class="field{% if form.password1.errors %} field-error{% endif %}">
+                    <label for="{{ form.password1.id_for_label }}">Password</label>
+                    {{ form.password1 }}
+                    {% if form.password1.help_text %}<div class="help-text">{{ form.password1.help_text }}</div>{% endif %}
+                    {% for error in form.password1.errors %}
+                        <p class="error-note">{{ error }}</p>
+                    {% endfor %}
+                </div>
+
+                <div class="field{% if form.password2.errors %} field-error{% endif %}">
+                    <label for="{{ form.password2.id_for_label }}">Confirm password</label>
+                    {{ form.password2 }}
+                    {% for error in form.password2.errors %}
+                        <p class="error-note">{{ error }}</p>
+                    {% endfor %}
+                </div>
+
+                <button class="button button-wide" type="submit">Create account &amp; start writing</button>
+            </form>
+
+            <p class="auth-switch">Already a member? <a href="{% url 'login' %}">Log in</a></p>
+        </section>
+    </div>
+</div>
+{% endblock %}
