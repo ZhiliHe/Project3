@@ -1,0 +1,80 @@
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Found 43 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: messages, staticfiles
+  Apply all migrations: admin, auth, blogs, contenttypes, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying blogs.0001_initial... OK
+  Applying blogs.0002_blogpost_owner... OK
+  Applying sessions.0001_initial...test_admin_add_form_exposes_the_owner_field (blogs.tests.AdminSiteTests.test_admin_add_form_exposes_the_owner_field) ... ok
+test_admin_changelist_lists_posts_and_their_owners (blogs.tests.AdminSiteTests.test_admin_changelist_lists_posts_and_their_owners) ... ok
+test_regular_user_is_redirected_from_the_admin_changelist (blogs.tests.AdminSiteTests.test_regular_user_is_redirected_from_the_admin_changelist) ... ok
+test_creating_a_post_assigns_the_signed_in_user (blogs.tests.AuthoringProtectionTests.test_creating_a_post_assigns_the_signed_in_user) ... ok
+test_creating_a_post_rejects_invalid_data (blogs.tests.AuthoringProtectionTests.test_creating_a_post_rejects_invalid_data) ... ok
+test_creating_a_post_requires_login_for_get_and_post (blogs.tests.AuthoringProtectionTests.test_creating_a_post_requires_login_for_get_and_post) ... ok
+test_editing_a_missing_post_returns_404_for_a_member (blogs.tests.AuthoringProtectionTests.test_editing_a_missing_post_returns_404_for_a_member) ... ok
+test_editing_requires_login_for_get_and_post (blogs.tests.AuthoringProtectionTests.test_editing_requires_login_for_get_and_post) ... ok
+test_non_owner_cannot_open_the_edit_form (blogs.tests.AuthoringProtectionTests.test_non_owner_cannot_open_the_edit_form) ... ok
+test_non_owner_cannot_submit_an_edit (blogs.tests.AuthoringProtectionTests.test_non_owner_cannot_submit_an_edit) ... ok
+test_owner_can_edit_own_post (blogs.tests.AuthoringProtectionTests.test_owner_can_edit_own_post) ... ok
+test_owner_submitting_invalid_edit_sees_errors_and_changes_nothing (blogs.tests.AuthoringProtectionTests.test_owner_submitting_invalid_edit_sees_errors_and_changes_nothing) ... ok
+test_ownership_is_checked_before_form_validation (blogs.tests.AuthoringProtectionTests.test_ownership_is_checked_before_form_validation)
+A non-owner gets 403 even when submitting an invalid form. ... ok
+test_superuser_still_uses_the_admin_site_for_other_peoples_posts (blogs.tests.AuthoringProtectionTests.test_superuser_still_uses_the_admin_site_for_other_peoples_posts) ... ok
+test_both_authoring_forms_expose_only_title_and_text (blogs.tests.BlogPostFormTests.test_both_authoring_forms_expose_only_title_and_text) ... ok
+test_create_form_can_build_an_unsaved_post (blogs.tests.BlogPostFormTests.test_create_form_can_build_an_unsaved_post) ... ok
+test_owner_is_not_user_editable_through_either_form (blogs.tests.BlogPostFormTests.test_owner_is_not_user_editable_through_either_form) ... ok
+test_required_fields_reject_blank_input (blogs.tests.BlogPostFormTests.test_required_fields_reject_blank_input) ... ok
+test_title_and_text_are_stripped (blogs.tests.BlogPostFormTests.test_title_and_text_are_stripped) ... ok
+test_title_longer_than_model_limit_is_invalid (blogs.tests.BlogPostFormTests.test_title_longer_than_model_limit_is_invalid) ... ok
+test_date_added_is_set_automatically (blogs.tests.BlogPostModelTests.test_date_added_is_set_automatically) ... ok
+test_default_ordering_is_newest_first (blogs.tests.BlogPostModelTests.test_default_ordering_is_newest_first) ... ok
+test_deleting_owner_deletes_owned_posts (blogs.tests.BlogPostModelTests.test_deleting_owner_deletes_owned_posts) ... ok
+test_get_absolute_url (blogs.tests.BlogPostModelTests.test_get_absolute_url) ... ok
+test_str_returns_title (blogs.tests.BlogPostModelTests.test_str_returns_title) ... ok
+test_empty_home_has_a_helpful_call_to_action (blogs.tests.EmptyFeedTests.test_empty_home_has_a_helpful_call_to_action) ... ok
+test_anonymous_reader_does_not_see_authoring_links (blogs.tests.PublicPageTests.test_anonymous_reader_does_not_see_authoring_links) ... ok
+test_home_page_is_public_and_lists_every_post_newest_first (blogs.tests.PublicPageTests.test_home_page_is_public_and_lists_every_post_newest_first) ... ok
+test_missing_post_returns_404 (blogs.tests.PublicPageTests.test_missing_post_returns_404) ... ok
+test_only_the_owner_sees_the_edit_link (blogs.tests.PublicPageTests.test_only_the_owner_sees_the_edit_link) ... ok
+test_post_detail_is_public (blogs.tests.PublicPageTests.test_post_detail_is_public) ... ok
+test_post_title_and_body_are_html_escaped (blogs.tests.PublicPageTests.test_post_title_and_body_are_html_escaped) ... ok
+test_existing_accounts_are_not_modified (blogs.tests.SeedDemoCommandTests.test_existing_accounts_are_not_modified) ... ok
+test_seed_creates_accounts_posts_and_is_idempotent (blogs.tests.SeedDemoCommandTests.test_seed_creates_accounts_posts_and_is_idempotent) ... ok
+test_seeded_member_can_log_in (blogs.tests.SeedDemoCommandTests.test_seeded_member_can_log_in) ... ok
+test_login_honours_the_next_parameter (blogs.tests.SignupAndSessionTests.test_login_honours_the_next_parameter) ... ok
+test_logout_requires_post_and_ends_the_session (blogs.tests.SignupAndSessionTests.test_logout_requires_post_and_ends_the_session) ... ok
+test_signed_in_user_is_redirected_away_from_signup (blogs.tests.SignupAndSessionTests.test_signed_in_user_is_redirected_away_from_signup) ... ok
+test_signup_creates_a_user_signs_them_in_and_allows_writing (blogs.tests.SignupAndSessionTests.test_signup_creates_a_user_signs_them_in_and_allows_writing) ... ok
+test_signup_rejects_an_existing_username (blogs.tests.SignupAndSessionTests.test_signup_rejects_an_existing_username) ... ok
+test_signup_rejects_mismatched_passwords (blogs.tests.SignupAndSessionTests.test_signup_rejects_mismatched_passwords) ... ok
+test_existing_post_gets_an_existing_user_as_owner (blogs.test_migrations.BlogPostOwnerMigrationTests.test_existing_post_gets_an_existing_user_as_owner) ... ok
+test_placeholder_author_is_created_when_no_user_exists (blogs.test_migrations.BlogPostOwnerMigrationTests.test_placeholder_author_is_created_when_no_user_exists) ... ok
+
+----------------------------------------------------------------------
+Ran 43 tests in 0.762s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+ OK
+System check identified no issues (0 silenced).
