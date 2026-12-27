@@ -56,18 +56,15 @@
 
 \definecolor{p3green}{HTML}{1F4D3F}
 \definecolor{p3clay}{HTML}{C15A3A}
-\definecolor{p3ink}{HTML}{1D2420}
 \definecolor{p3muted}{HTML}{6F7167}
-\definecolor{p3paper}{HTML}{F4EFE4}
 \definecolor{p3line}{HTML}{D8D0C1}
 \definecolor{p3code}{HTML}{FAF7EF}
 
+% 报告正文严格采用模板的五个一级章节：
+% Objectives → Overview → Implementations → Results → Discussion
 \titleformat{\section}
   {\normalfont\large\bfseries\color{p3green}}{\thesection}{0.6em}{}
-\titleformat{\subsection}
-  {\normalfont\normalsize\bfseries\color{p3ink}}{\thesubsection}{0.5em}{}
 \titlespacing*{\section}{0pt}{1.0ex plus .2ex}{0.55ex}
-\titlespacing*{\subsection}{0pt}{0.8ex plus .2ex}{0.35ex}
 
 \lstdefinestyle{p3code}{
   basicstyle=\ttfamily\footnotesize,
@@ -175,15 +172,13 @@
 % ============================================================
 % 正文部分
 % ============================================================
-\section{任务与方法}
+\section{Objectives}
 
 本项目在同一个 Django 站点中完成 19-1 Blog 与 19-5 Protected Blog：项目名为
 Project3，应用按要求命名为 blogs。19-1 要求建立 \texttt{BlogPost}
 （title、text、date\_added）、后台管理、按时间顺序展示全部帖子的首页，以及新建和
 编辑表单；19-5 进一步要求每篇帖子绑定一个用户，帖子仍然对所有人公开，但只有注册
 用户能新建和编辑，并且编辑前必须确认操作者就是作者本人。
-
-\subsection{数据、输入与输出}
 
 系统的数据由 Django 内置的 \texttt{User} 与 \texttt{blogs.BlogPost} 组成：
 title 是最长 200 字符的标题，text 为正文，date\_added 在首次保存时自动写入，
@@ -194,7 +189,7 @@ owner 是指向 User 的外键（删除用户时级联删除其帖子）。首�
 保留 next 参数；已登录但不是作者时返回 403。默认演示数据包括 3 个用户
 （admin、alice、bob）与 4 篇帖子，可由 \texttt{seed\_demo} 重复生成。
 
-\subsection{实现方案}
+\section{Overview}
 
 实现采用 Django 的 MVT 分层与函数视图：URLconf 将请求分派给公开的
 \texttt{home}/\texttt{post\_detail} 或受保护的
@@ -214,9 +209,7 @@ title 和 text，再由 ORM 写入模型。读取路径不要求登录；写入�
     \label{fig:architecture}
 \end{figure}
 
-\section{实现与可复现性}
-
-\subsection{模型、迁移与后台管理}
+\section{Implementations}
 
 \texttt{blogs.BlogPost} 的字段包括 title（CharField，200）、text（TextField）、
 date\_added（auto\_now\_add）和 owner（ForeignKey，级联删除，反向名为
@@ -232,8 +225,6 @@ date\_added（auto\_now\_add）和 owner（ForeignKey，级联删除，反向名
 owner 和日期筛选，可按标题、正文或用户名搜索；date\_added 只读，superuser 在
 后台可以管理所有帖子。\texttt{seed\_demo} 幂等地生成演示账号和四篇帖子，日期按
 天回填，方便重现首页顺序；它不会修改已存在账号的密码，也不会在重复运行时重复建帖。
-
-\subsection{视图、表单与对象级权限}
 
 首页与详情页只做公开查询，详情页用 \texttt{get\_object\_or\_404} 返回不存在的
 帖子。\texttt{post\_create} 与 \texttt{post\_edit} 均使用
@@ -266,8 +257,6 @@ def post_edit(request, pk):
 页面 CSS 为手写响应式样式，无外部依赖；其他成员在详情页不会看到编辑链接。
 登出使用 POST 表单，注册使用 \texttt{UserCreationForm}。
 
-\subsection{环境与复现步骤}
-
 复现环境为 Python 3.14.5、Django 5.2.20（\texttt{requirements.txt} 固定版本）
 和 SQLite；无外部数据源、无额外服务依赖。在空数据库上执行以下命令即可重建演示
 环境并运行全部测试（Windows PowerShell）：
@@ -288,9 +277,9 @@ python manage.py test
 提交到 Git；完整测试输出、验证记录和截图见 \texttt{report/} 目录。
 
 % ============================================================
-% 结果与证据
+% Results
 % ============================================================
-\section{结果与证据}
+\section{Results}
 
 \begin{p3summary}
 \small
@@ -304,8 +293,6 @@ python manage.py test
     帖子且最新在前。
 \end{itemize}
 \end{p3summary}
-
-\subsection{公共阅读与真实表单提交}
 
 图~\ref{fig:home} 是未登录状态下的首页：导航只有 Log in 与 Create account，
 没有 Write 入口；右侧卡片说明阅读公开、写作与编辑受保护。页面统计显示 6 篇帖子，
@@ -343,8 +330,6 @@ python manage.py test
     \label{fig:forms}
 \end{figure}
 
-\subsection{越权编辑与后台创建}
-
 图~\ref{fig:permission} 给出权限的两个直接证据。左侧，bob 以合法会员身份登录后
 直接访问 alice 帖子的 \texttt{/post/5/edit/}，服务器返回 HTTP 403，页面说明编辑
 只属于作者，且 “no changes were made”，没有显示编辑字段；对应的 POST 测试同样
@@ -370,8 +355,6 @@ Owner 列同时展示了每篇帖子的真实作者，并可按 owner 过滤和�
     通过 admin 管理全部帖子。}
     \label{fig:permission}
 \end{figure}
-
-\subsection{自动化测试覆盖}
 
 表~\ref{tab:tests} 汇总 43 项测试的分布。测试使用 Django 临时数据库；为了让
 套件快速运行，只在测试环境中把密码哈希器覆盖为 MD5，生产设置仍使用 Django
@@ -400,11 +383,9 @@ admin & 3 & 非 staff 重定向、帖子与 owner 列表、Add 表单字段 \\
 \end{table}
 
 % ============================================================
-% 分析与反思
+% Discussion
 % ============================================================
-\section{分析与反思}
-
-\subsection{设计取舍}
+\section{Discussion}
 
 这个作业的关键并不是“把编辑页面藏起来”，而是在服务端建立对象级权限。实现中
 有三处有意的选择。第一，把归属检查放在表单实例化之前：如果先校验表单再判断作者，
@@ -415,8 +396,6 @@ input 都不能阻止伪造请求。第三，公开页面、写视图和后台�
 不需要登录，写路径统一要求会话，superuser 若要通过站点前台改别人的帖子仍会被
 拒绝，需要走功能完整的 admin。
 
-\subsection{失败与修正}
-
 开发过程中有两处值得记录的失误。其一是浏览器验证时，最初使用通用的
 \texttt{button[type=submit]} 选择器提交表单，实际点到了页头的 Log out，页面回到
 首页，数据没有变化；把选择器限定到编辑表单的提交按钮，并对两个成功提示做断言后，
@@ -424,8 +403,6 @@ input 都不能阻止伪造请求。第三，公开页面、写视图和后台�
 但 0001 尚不依赖 auth，历史 app 注册表中没有它；后来改为在 0001 的真实表结构上
 用 SQL 插入旧帖子，再执行 0002，分别验证有用户和无用户两种回填路线。两次修正都
 说明：验证操作是否“看起来执行了”不够，必须检查持久化状态和用户可见的结果。
-
-\subsection{局限与改进}
 
 当前实现适合课程演示，但仍有明确边界：首页一次加载全部帖子，没有分页；站点使用
 SQLite 与开发服务器；没有帖子删除、草稿、标签、全文检索或密码重置；自定义 403

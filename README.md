@@ -260,7 +260,7 @@ python manage.py test
 - 验证记录：[report/verification.md](report/verification.md)
 - 原始测试输出：[report/test-output.txt](report/test-output.txt)
 
-报告按深圳大学实验报告模板编写，正文恰好 **5 页**（封面、正文、批阅页合计 7 页），源码使用 **XeLaTeX**。`report_overleaf.zip` 已包含 `main.tex` 与全部图片；上传后可在 Overleaf 的 Menu → Compiler 选择 **XeLaTeX** 并 Recompile。
+报告严格按深圳大学实验报告模板的五节结构组织：**Objectives → Overview → Implementations → Results → Discussion**；正文恰好 **5 页**（封面、正文、批阅页合计 7 页），源码使用 **XeLaTeX**。`report_overleaf.zip` 已包含 `main.tex` 与全部图片；上传后可在 Overleaf 的 Menu → Compiler 选择 **XeLaTeX** 并 Recompile。
 
 ---
 

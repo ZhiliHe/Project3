@@ -2,6 +2,10 @@
 
 本目录是可直接上传到 Overleaf 的深圳大学实验报告工程。
 
+正文严格采用模板的五节一级结构，顺序为
+**Objectives → Overview → Implementations → Results → Discussion**，不添加额外的
+二级章节；五节之外仅保留模板自带的封面页与教师批阅页。
+
 ## 文件
 
 | 文件 | 说明 |
@@ -22,7 +26,7 @@
 2. 在 **Menu → Compiler** 选择 **XeLaTeX**（源码第一行也带有 `% !TeX program = xelatex`）。
 3. 主文档设为 `main.tex`，点击 Recompile。
 
-模板会自动优先使用 Overleaf 自带的 **Noto Serif CJK SC**；本地若没有该字体则回退到 Fandol，因此两种环境下都能编译。正文在本地编译结果中恰好为 5 页（PDF 第 2–6 页），第 7 页是模板的教师批阅页。修改文字后请留意正文不要超过 5 页。
+模板会自动优先使用 Overleaf 自带的 **Noto Serif CJK SC**；本地若没有该字体则回退到 Fandol，因此两种环境下都能编译。正文在本地编译结果中恰好为 5 页（PDF 第 2–6 页），第 7 页是模板的教师批阅页。正文只使用模板的五个一级章节，修改文字后请留意总页数不要超过 5 页。
 
 ## 图表来源
 
